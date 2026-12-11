@@ -5,7 +5,8 @@
 # It downloads the newest Overnight for this Mac's chip and puts it in Applications.
 # Your videos, settings and sign-ins are not touched.
 set -u
-LATEST='https://github.com/nnovoselski04/overnight-app-releases/releases/latest/download'
+# until the 2.x Mac build is out, the newest release has no Mac files: the last full Mac version is taken by its own address
+LATEST='https://github.com/nnovoselski04/overnight-app-releases/releases/download/v1.1.0'
 stop() { printf '\n[STOP] %s\n' "$1" >&2; exit 1; }
 [ "$(uname -s)" = Darwin ] || stop 'This script is for a Mac. On Windows use get-overnight.ps1.'
 if [ "$(uname -m)" = arm64 ] || [ "$(sysctl -n sysctl.proc_translated 2>/dev/null)" = 1 ]; then DMG='Overnight-Mac-AppleChip.dmg'; else DMG='Overnight-Mac-Intel.dmg'; fi
